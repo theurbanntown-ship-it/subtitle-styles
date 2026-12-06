@@ -120,3 +120,16 @@ The look:
 - Not included: the reel's fixed yellow title bar at the top (a per-video graphic).
 
 Steps: same as Sub No. 1, with `scripts/sub11_captions.py` (PAGES = one card per line, `/` = line break, `*word*` = key word, `@y` at the end moves that card's baseline). Run `python -E -P sub11_captions.py edit.mp4 words.txt out.mp4|out.mov`; the frame rate is read from the input.
+
+## Sub No. 12 "yellow extrude" (saved 2026-12-06, from an Instagram talking-head reel)
+
+The look:
+- **Text:** UPPERCASE Montserrat Black (wght 900) 74, pale yellow #F9DE75 (sampled), tracking −5% so letters nearly touch.
+- **Edge:** a thin 3 px black outline plus a hard, solid black extruded shadow 6 px down-left (no blur).
+- **Cards:** 1-2 spoken words (max ~13 letters), centred, baseline y 1520 (chest height). Grouped automatically: breaks at
+  punctuation and pauses over 0.3 s. Punctuation is dropped.
+- **Animation:** none. The whole card cuts in on its first word and holds until the next card (or 0.6 s after its last word).
+- Not included: the reel's cream-background illustrated cards (per-video motion graphics, not caption style).
+
+Steps: get word timings (step 1 of Sub No. 1), then `python -E -P scripts/sub12_captions.py edit.mp4 words.txt out.mp4|out.mov
+[--y 1520] [--max 2]`; no PAGES to edit. `--y` moves the baseline (e.g. off a face). The frame rate is read from the input.
