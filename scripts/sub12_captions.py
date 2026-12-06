@@ -48,8 +48,8 @@ def render(text):
 
 ALPHA = a.out.lower().endswith(".mov")
 probe = lambda *e: subprocess.run(["ffprobe", "-v", "error", *e, a.inp], capture_output=True, text=True).stdout.strip()
-fps = eval(probe("-select_streams", "v:0", "-show_entries", "stream=r_frame_rate", "-of", "csv=p=0"))
-dur = float(probe("-show_entries", "format=duration", "-of", "csv=p=0"))
+fps = eval(probe("-select_streams", "v:0", "-show_entries", "stream=r_frame_rate", "-of", "csv=p=0").split()[0].strip(","))
+dur = float(probe("-show_entries", "format=duration", "-of", "csv=p=0").split()[0].strip(","))
 base_in = ["-f", "lavfi", "-i", f"color=c=black@0.0:s={W}x{H}:r={fps},format=rgba"] if ALPHA else ["-i", a.inp]
 enc = (["-c:v", "prores_ks", "-profile:v", "4", "-pix_fmt", "yuva444p10le", "-alpha_bits", "16"] if ALPHA
        else ["-map", "0:a?", "-c:v", "libx264", "-crf", "17", "-preset", "medium", "-c:a", "copy"])
